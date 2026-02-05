@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GreenMove</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #4CAF50;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-section h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            color: #666;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-icon.green {
+            background: #e8f5e9;
+        }
+
+        .stat-icon.blue {
+            background: #e3f2fd;
+        }
+
+        .stat-icon.orange {
+            background: #fff3e0;
+        }
+
+        .stat-icon.purple {
+            background: #f3e5f5;
+        }
+
+        .stat-info h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .profile-item {
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .profile-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .profile-item .value {
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+
+        .action-btn.warning {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .no-bookings-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h1>🚗 GreenMove</h1>
+        <div class="navbar-right">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">Loading...</span>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2 id="welcomeMessage">Welcome back!</h2>
+            <p>Manage your rentals, view your bookings, and explore our fleet</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon green">🚗</div>
+                <div class="stat-info">
+                    <h3 id="activeBookings">0</h3>
+                    <p>Active Bookings</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📅</div>
+                <div class="stat-info">
+                    <h3 id="totalBookings">0</h3>
+                    <p>Total Rentals</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⭐</div>
+                <div class="stat-info">
+                    <h3 id="loyaltyPoints">0</h3>
+                    <p>Loyalty Points</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">✅</div>
+                <div class="stat-info">
+                    <h3 id="accountStatus">Active</h3>
+                    <p>Account Status</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="section">
+            <h3>👤 Profile Information</h3>
+            <div class="profile-grid">
+                <div class="profile-item">
+                    <label>Full Name</label>
+                    <div class="value" id="fullName">-</div>
+                </div>
+                <div class="profile-item">
+                    <label>Email Address</label>
+                    <div class="value" id="email">-</div>
+                </div>
+                <div class="profile-item">
+                    <label>Phone Number</label>
+                    <div class="value" id="phone">-</div>
+                </div>
+                <div class="profile-item">
+                    <label>Member Since</label>
+                    <div class="value" id="memberSince">-</div>
+                </div>
+                <div class="profile-item">
+                    <label>City</label>
+                    <div class="value" id="city">-</div>
+                </div>
+                <div class="profile-item">
+                    <label>State</label>
+                    <div class="value" id="state">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+            <h3>⚡ Quick Actions</h3>
+            <div class="quick-actions">
+                <button class="action-btn" onclick="window.location.href='vehiclelist.html'">
+                    🚙 Browse Vehicles
+                </button>
+                <button class="action-btn secondary" onclick="window.location.href='license.html'">
+                    📄 Upload License
+                </button>
+                <button class="action-btn warning" onclick="window.location.href='bookings.html'">
+                    📋 My Bookings
+                </button>
+                <button class="action-btn" onclick="window.location.href='support.html'">
+                    💬 Support
+                </button>
+            </div>
+        </div>
+
+        <!-- Current Bookings -->
+        <div class="section">
+            <h3>📅 Current Bookings</h3>
+            <div id="bookingsContainer">
+                <div class="no-bookings">
+                    <div class="no-bookings-icon">🚗</div>
+                    <h4>No Active Bookings</h4>
+                    <p>Start your journey by browsing our vehicles</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const sessionToken = localStorage.getItem('session_token');
+            if (!sessionToken) {
+                alert('Please login first');
+                window.location.href = 'loginpage.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            if (!checkAuth()) return;
+
+            const customerName = localStorage.getItem('customer_name');
+            const customerEmail = localStorage.getItem('customer_email');
+            const customerId = localStorage.getItem('customer_id');
+
+            if (customerName) {
+                document.getElementById('userName').textContent = customerName;
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${customerName}!`;
+                
+                // Set avatar to first letter of name
+                const firstLetter = customerName.charAt(0).toUpperCase();
+                document.getElementById('userAvatar').textContent = firstLetter;
+            }
+
+            // Fetch full profile from backend
+            fetchUserProfile(customerId);
+        }
+
+        // Fetch user profile from Flask API
+        async function fetchUserProfile(customerId) {
+            try {
+                const response = await fetch(`http://localhost:5000/api/customer/${customerId}`, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('session_token')
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const customer = data.customer;
+                    
+                    // Update profile fields
+                    document.getElementById('fullName').textContent = `${customer.first_name} ${customer.last_name}`;
+                    document.getElementById('email').textContent = customer.email;
+                    document.getElementById('phone').textContent = customer.phone || '-';
+                    document.getElementById('city').textContent = customer.city || '-';
+                    document.getElementById('state').textContent = customer.state || '-';
+                    document.getElementById('accountStatus').textContent = customer.account_status || 'Active';
+                    
+                    // Format registration date
+                    if (customer.registration_date) {
+                        const date = new Date(customer.registration_date);
+                        document.getElementById('memberSince').textContent = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+                    }
+                } else {
+                    console.error('Failed to load profile:', data.message);
+                }
+            } catch (error) {
+                console.error('Error fetching profile:', error);
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('session_token');
+                localStorage.removeItem('customer_name');
+                localStorage.removeItem('customer_email');
+                localStorage.removeItem('customer_id');
+                
+                window.location.href = 'loginpage.html';
+            }
+        }
+
+        // Load data when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+        });
+    </script>
+</body>
+</html>

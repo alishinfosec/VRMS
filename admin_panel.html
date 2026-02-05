@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GreenMove VRMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #666;
+        }
+
+        .action-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .form-section {
+            display: none;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .vehicles-table {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-rented {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .status-maintenance {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: #C62828;
+            border-left: 4px solid #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h1>🚗 GreenMove Admin Panel</h1>
+        <div class="navbar-right">
+            <a href="dashboard.html" class="nav-link">User Dashboard</a>
+            <a href="loginpage.html" class="nav-link">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Vehicle Management System</h2>
+            <p>Manage your fleet, add new vehicles, and monitor availability</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalVehicles">0</h3>
+                <p>Total Vehicles</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="availableVehicles">0</h3>
+                <p>Available</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="rentedVehicles">0</h3>
+                <p>Rented</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="maintenanceVehicles">0</h3>
+                <p>In Maintenance</p>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="alertSuccess" class="alert alert-success"></div>
+        <div id="alertError" class="alert alert-error"></div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="toggleForm('add')">➕ Add New Vehicle</button>
+                <button class="btn btn-secondary" onclick="refreshVehicles()">🔄 Refresh List</button>
+            </div>
+
+            <!-- Add Vehicle Form -->
+            <div id="addVehicleForm" class="form-section">
+                <h3>Add New Vehicle</h3>
+                <form onsubmit="handleAddVehicle(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="make">Make *</label>
+                            <input type="text" id="make" required placeholder="e.g., Tesla">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="model">Model *</label>
+                            <input type="text" id="model" required placeholder="e.g., Model 3">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="year">Year *</label>
+                            <input type="number" id="year" required min="2015" max="2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="color">Color *</label>
+                            <input type="text" id="color" required placeholder="e.g., Pearl White">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="licensePlate">License Plate *</label>
+                            <input type="text" id="licensePlate" required placeholder="e.g., EV-001-VIC">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vin">VIN *</label>
+                            <input type="text" id="vin" required placeholder="Vehicle Identification Number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fuelType">Fuel Type *</label>
+                            <select id="fuelType" required>
+                                <option value="">Select Fuel Type</option>
+                                <option value="electric">Electric</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="petrol">Petrol</option>
+                                <option value="diesel">Diesel</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transmission">Transmission *</label>
+                            <select id="transmission" required>
+                                <option value="">Select Transmission</option>
+                                <option value="automatic">Automatic</option>
+                                <option value="manual">Manual</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seatingCapacity">Seating Capacity *</label>
+                            <input type="number" id="seatingCapacity" required min="2" max="9">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mileage">Current Mileage</label>
+                            <input type="number" id="mileage" value="0" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input type="text" id="location" required placeholder="e.g., Melbourne CBD">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dailyRate">Daily Rate ($) *</label>
+                            <input type="number" id="dailyRate" required min="0" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleStatus">Status *</label>
+                            <select id="vehicleStatus" required>
+                                <option value="available">Available</option>
+                                <option value="rented">Rented</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="imageUrl">Image URL</label>
+                            <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="features">Features</label>
+                        <textarea id="features" placeholder="e.g., GPS, Bluetooth, Backup Camera"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary">Add Vehicle</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleForm('add')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Vehicles Table -->
+        <div class="vehicles-table">
+            <h3>Vehicle Inventory</h3>
+            <table id="vehiclesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Make & Model</th>
+                        <th>Year</th>
+                        <th>License Plate</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Daily Rate</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 2rem;">Loading vehicles...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            loadVehicles();
+        });
+
+        // Load categories for dropdown
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_BASE}/categories`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const select = document.getElementById('category');
+                    data.categories.forEach(cat => {
+                        const option = document.createElement('option');
+                        option.value = cat.category_id;
+                        option.textContent = `${cat.category_name} ($${cat.daily_rate}/day)`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Load all vehicles
+        async function loadVehicles() {
+            try {
+                const response = await fetch(`${API_BASE}/vehicles?status=`);
+                const data = await response.json();
+
+                if (data.success) {
+                    updateStats(data.vehicles);
+                    displayVehicles(data.vehicles);
+                } else {
+                    showAlert('error', 'Failed to load vehicles');
+                }
+            } catch (error) {
+                console.error('Error loading vehicles:', error);
+                showAlert('error', 'Error connecting to server');
+            }
+        }
+
+        // Update statistics
+        function updateStats(vehicles) {
+            document.getElementById('totalVehicles').textContent = vehicles.length;
+            document.getElementById('availableVehicles').textContent = 
+                vehicles.filter(v => v.vehicle_status === 'available').length;
+            document.getElementById('rentedVehicles').textContent = 
+                vehicles.filter(v => v.vehicle_status === 'rented').length;
+            document.getElementById('maintenanceVehicles').textContent = 
+                vehicles.filter(v => v.vehicle_status === 'maintenance').length;
+        }
+
+        // Display vehicles in table
+        function displayVehicles(vehicles) {
+            const tbody = document.querySelector('#vehiclesTable tbody');
+            
+            if (vehicles.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No vehicles found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = vehicles.map(vehicle => `
+                <tr>
+                    <td>${vehicle.vehicle_id}</td>
+                    <td><strong>${vehicle.make} ${vehicle.model}</strong></td>
+                    <td>${vehicle.year}</td>
+                    <td>${vehicle.license_plate}</td>
+                    <td>${vehicle.fuel_type}</td>
+                    <td>${vehicle.location}</td>
+                    <td>$${vehicle.daily_rate}</td>
+                    <td><span class="status-badge status-${vehicle.vehicle_status}">${vehicle.vehicle_status}</span></td>
+                    <td class="action-btns">
+                        <button class="btn btn-small btn-edit" onclick="editVehicle(${vehicle.vehicle_id})">Edit</button>
+                        <button class="btn btn-small btn-delete" onclick="deleteVehicle(${vehicle.vehicle_id})">Retire</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Toggle form visibility
+        function toggleForm(type) {
+            const form = document.getElementById('addVehicleForm');
+            form.classList.toggle('active');
+            
+            if (!form.classList.contains('active')) {
+                document.getElementById('addVehicleForm').querySelector('form').reset();
+            }
+        }
+
+        // Handle add vehicle
+        async function handleAddVehicle(event) {
+            event.preventDefault();
+
+            const vehicleData = {
+                category_id: parseInt(document.getElementById('category').value),
+                make: document.getElementById('make').value,
+                model: document.getElementById('model').value,
+                year: parseInt(document.getElementById('year').value),
+                color: document.getElementById('color').value,
+                license_plate: document.getElementById('licensePlate').value,
+                vin: document.getElementById('vin').value,
+                fuel_type: document.getElementById('fuelType').value,
+                transmission_type: document.getElementById('transmission').value,
+                seating_capacity: parseInt(document.getElementById('seatingCapacity').value),
+                current_mileage: parseInt(document.getElementById('mileage').value),
+                location: document.getElementById('location').value,
+                daily_rate: parseFloat(document.getElementById('dailyRate').value),
+                vehicle_status: document.getElementById('vehicleStatus').value,
+                features: document.getElementById('features').value,
+                image_url: document.getElementById('imageUrl').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/vehicle`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(vehicleData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('success', 'Vehicle added successfully!');
+                    toggleForm('add');
+                    loadVehicles();
+                } else {
+                    showAlert('error', data.message || 'Failed to add vehicle');
+                }
+            } catch (error) {
+                console.error('Error adding vehicle:', error);
+                showAlert('error', 'Error connecting to server');
+            }
+        }
+
+        // Edit vehicle (placeholder - you can enhance this)
+        async function editVehicle(vehicleId) {
+            const newLocation = prompt('Enter new location:');
+            const newStatus = prompt('Enter new status (available/rented/maintenance):');
+            
+            if (!newLocation || !newStatus) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/vehicle/${vehicleId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        location: newLocation,
+                        vehicle_status: newStatus
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('success', 'Vehicle updated successfully!');
+                    loadVehicles();
+                } else {
+                    showAlert('error', data.message || 'Failed to update vehicle');
+                }
+            } catch (error) {
+                console.error('Error updating vehicle:', error);
+                showAlert('error', 'Error connecting to server');
+            }
+        }
+
+        // Delete/retire vehicle
+        async function deleteVehicle(vehicleId) {
+            if (!confirm('Are you sure you want to retire this vehicle?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/vehicle/${vehicleId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('success', 'Vehicle retired successfully!');
+                    loadVehicles();
+                } else {
+                    showAlert('error', data.message || 'Failed to retire vehicle');
+                }
+            } catch (error) {
+                console.error('Error retiring vehicle:', error);
+                showAlert('error', 'Error connecting to server');
+            }
+        }
+
+        // Refresh vehicles
+        function refreshVehicles() {
+            loadVehicles();
+            showAlert('success', 'Vehicle list refreshed!');
+        }
+
+        // Show alert
+        function showAlert(type, message) {
+            const alertId = type === 'success' ? 'alertSuccess' : 'alertError';
+            const alert = document.getElementById(alertId);
+            
+            alert.textContent = message;
+            alert.classList.add('show');
+
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
